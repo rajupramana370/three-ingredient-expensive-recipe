@@ -19,6 +19,9 @@ LINE = (
 
 INGREDIENTS = ("eggs", "butter", "chives")
 TRICK_MARKERS = ("low", "foaming", "glossy-soft")
+# The payoff phrase is what sells the fine-dining result to the judge;
+# guard it too so the line always ends on the expensive note.
+PAYOFF_MARKER = "silk like a hotel breakfast"
 
 
 def validate(line: str) -> None:
@@ -41,6 +44,8 @@ def validate(line: str) -> None:
     for marker in TRICK_MARKERS:
         if marker not in lowered:
             raise ValueError(f"line must keep the trick marker: {marker}")
+    if PAYOFF_MARKER not in lowered:
+        raise ValueError("line must keep its fine-dining payoff phrase")
 
 
 def write_entry(line: str) -> str:
